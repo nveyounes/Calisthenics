@@ -207,14 +207,6 @@
             font-variant-numeric: tabular-nums;
         }
         
-        .session-display {
-            background: linear-gradient(90deg, var(--secondary), var(--primary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-variant-numeric: tabular-nums;
-        }
-        
         .progress-ring {
             transform: rotate(-90deg);
         }
@@ -994,10 +986,10 @@
                     <div class="mt-6">
                         <div class="flex justify-between items-center mb-2">
                             <p class="text-gray-400 text-sm">Completion</p>
-                            <p class="text-sm font-medium completion-percentage">0%</p>
+                            <p class="text-sm font-medium">0%</p>
                         </div>
                         <div class="w-full bg-gray-800 rounded-full h-2">
-                            <div class="progress-bar h-2 rounded-full completion-progress" style="width: 0%"></div>
+                            <div class="progress-bar h-2 rounded-full" style="width: 0%"></div>
                         </div>
                     </div>
                     
@@ -1005,11 +997,11 @@
                     <div class="mt-6 grid grid-cols-2 gap-3">
                         <div class="glass-card p-3 rounded-lg text-center">
                             <p class="text-gray-400 text-xs">Sessions</p>
-                            <p class="font-bold text-lg sessions-count">0/7</p>
+                            <p class="font-bold text-lg">0/7</p>
                         </div>
                         <div class="glass-card p-3 rounded-lg text-center">
                             <p class="text-gray-400 text-xs">Streak</p>
-                            <p class="font-bold text-lg streak-count">0</p>
+                            <p class="font-bold text-lg">0</p>
                         </div>
                     </div>
                     
@@ -1099,46 +1091,6 @@
                     </div>
                 </div>
                 
-                <!-- Session Timer Card -->
-                <div class="glass-card p-6" data-aos="fade-left" data-aos-delay="250">
-                    <div class="flex justify-between items-center mb-6">
-                        <div>
-                            <h3 class="font-bold text-xl">Session Timer</h3>
-                            <p class="text-gray-400 text-sm">Track your total workout time</p>
-                        </div>
-                        <i data-feather="activity" class="w-5 h-5 text-green-400"></i>
-                    </div>
-                    
-                    <div class="text-center mb-6">
-                        <div class="session-display text-3xl font-bold mb-2" id="sessionDisplay">00:00:00</div>
-                        <div class="text-gray-400 text-xs">Hours : Minutes : Seconds</div>
-                    </div>
-                    
-                    <div class="grid grid-cols-2 gap-3 mb-4">
-                        <div class="glass-card p-3 rounded-lg text-center">
-                            <p class="text-gray-400 text-xs">Sets Completed</p>
-                            <p class="font-bold text-lg" id="setsCompleted">0</p>
-                        </div>
-                        <div class="glass-card p-3 rounded-lg text-center">
-                            <p class="text-gray-400 text-xs">Rest Time</p>
-                            <p class="font-bold text-lg" id="totalRestTime">00:00</p>
-                        </div>
-                    </div>
-                    
-                    <div class="flex gap-2">
-                        <button class="flex-1 btn-primary py-3 rounded-lg text-sm flex items-center justify-center" onclick="toggleSessionTimer()" id="sessionButton">
-                            <i data-feather="play" class="w-4 h-4 mr-2" id="sessionIcon"></i>
-                            <span id="sessionButtonText">Start Session</span>
-                        </button>
-                        <button class="glass-card px-4 py-3 rounded-lg text-sm flex items-center justify-center hover:bg-white/10 transition-colors" onclick="resetSessionTimer()">
-                            <i data-feather="refresh-cw" class="w-4 h-4"></i>
-                        </button>
-                        <button class="glass-card px-4 py-3 rounded-lg text-sm flex items-center justify-center hover:bg-white/10 transition-colors" onclick="addSet()">
-                            <i data-feather="plus" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-                
                 <!-- Quick Tips Card -->
                 <div class="glass-card p-6" data-aos="fade-left" data-aos-delay="100">
                     <div class="flex justify-between items-center mb-6">
@@ -1222,13 +1174,15 @@
                 this.setsCompleted = 0;
                 this.totalRestTime = 0;
                 this.restStartTime = null;
+                this.initRetries = 0;
+                this.maxRetries = 10;
                 console.log('SessionTimer properties initialized');
                 this.init();
-                console.log('SessionTimer init() called');
             }
             
             init() {
-                console.log('SessionTimer init() called');
+                console.log('SessionTimer init() called, retry:', this.initRetries);
+                
                 // Check if DOM elements are available
                 const elements = {
                     display: document.getElementById('sessionDisplay'),
@@ -1241,25 +1195,34 @@
                 
                 console.log('Elements in init:', elements);
                 
-                if (elements.display && elements.button && elements.icon && elements.text && elements.sets && elements.rest) {
-                    console.log('All elements found, updating display and stats');
+                const allElementsExist = Object.values(elements).every(el => el !== null);
+                
+                if (allElementsExist) {
+                    console.log('All elements found, initializing timer');
                     this.updateDisplay();
                     this.updateStats();
                     this.updateButtonState();
-                } else {
-                    console.log('Some elements missing, retrying in 100ms');
-                    // Retry after a short delay
+                    console.log('SessionTimer initialization complete');
+                } else if (this.initRetries < this.maxRetries) {
+                    console.log(`Some elements missing, retrying in ${100 * (this.initRetries + 1)}ms...`);
+                    this.initRetries++;
                     setTimeout(() => {
-                        this.updateDisplay();
-                        this.updateStats();
-                        this.updateButtonState();
-                    }, 100);
+                        this.init();
+                    }, 100 * this.initRetries);
+                } else {
+                    console.error('Failed to initialize SessionTimer after', this.maxRetries, 'retries');
                 }
             }
             
             start() {
                 console.log('SessionTimer.start() method called');
                 console.log('Current isRunning state:', this.isRunning);
+                
+                // Ensure elements exist before starting
+                if (!this.ensureElementsExist()) {
+                    console.error('Cannot start timer - required elements not found');
+                    return false;
+                }
                 
                 if (!this.isRunning) {
                     console.log('Starting timer...');
@@ -1272,24 +1235,120 @@
                     this.interval = setInterval(() => {
                         this.elapsedTime = Date.now() - this.startTime;
                         this.updateDisplay();
-                        console.log('Timer tick:', this.elapsedTime);
                     }, 1000);
                     
                     console.log('Interval set:', this.interval);
                     
                     // Show notification
                     this.showSessionNotification('Workout session started! 💪');
+                    return true;
                 } else {
                     console.log('Timer already running, not starting again');
+                    return false;
                 }
             }
             
-            pause() {
-                if (this.isRunning) {
-                    this.isRunning = false;
-                    clearInterval(this.interval);
-                    this.updateButtonState();
+            ensureElementsExist() {
+                const requiredIds = ['sessionDisplay', 'sessionButton', 'sessionIcon', 'sessionButtonText', 'setsCompleted', 'totalRestTime'];
+                return requiredIds.every(id => document.getElementById(id) !== null);
+            }
+            
+            updateDisplay() {
+                console.log('updateDisplay called, elapsedTime:', this.elapsedTime);
+                const totalSeconds = Math.floor(this.elapsedTime / 1000);
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+                
+                const display = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                console.log('Display string:', display);
+                
+                const element = document.getElementById('sessionDisplay');
+                
+                if (element) {
+                    element.textContent = display;
+                    console.log('Display updated to:', display);
+                } else {
+                    console.error('sessionDisplay element not found during update!');
                 }
+            }
+            
+            updateStats() {
+                const setsElement = document.getElementById('setsCompleted');
+                const restElement = document.getElementById('totalRestTime');
+                
+                if (setsElement) {
+                    setsElement.textContent = this.setsCompleted;
+                }
+                
+                if (restElement) {
+                    const totalRestSeconds = Math.floor(this.totalRestTime / 1000);
+                    const minutes = Math.floor(totalRestSeconds / 60);
+                    const seconds = totalRestSeconds % 60;
+                    restElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+            }
+            
+            updateButtonState() {
+                const button = document.getElementById('sessionButton');
+                const icon = document.getElementById('sessionIcon');
+                const text = document.getElementById('sessionButtonText');
+                
+                if (button && icon && text) {
+                    if (this.isRunning) {
+                        icon.setAttribute('data-feather', 'pause');
+                        text.textContent = 'Pause Session';
+                        button.classList.add('timer-running');
+                    } else {
+                        icon.setAttribute('data-feather', 'play');
+                        text.textContent = this.elapsedTime > 0 ? 'Resume Session' : 'Start Session';
+                        button.classList.remove('timer-running');
+                    }
+                    feather.replace();
+                } else {
+                    console.error('Button elements not found during updateButtonState');
+                }
+            }
+            
+            showSessionNotification(message) {
+                // Create temporary notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-4 right-4 glass-card p-3 rounded-lg z-50 transform translate-x-full transition-transform duration-500';
+                notification.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <i data-feather="activity" class="w-4 h-4 text-green-400"></i>
+                        <span class="text-sm">${message}</span>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                feather.replace();
+                
+                // Animate in
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 100);
+                
+                // Animate out and remove
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(100%)';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.remove();
+                        }
+                    }, 500);
+                }, 3000);
+            }
+            
+            ensureElementsExist() {
+                const requiredIds = ['sessionDisplay', 'sessionButton', 'sessionIcon', 'sessionButtonText', 'setsCompleted', 'totalRestTime'];
+                return requiredIds.every(id => document.getElementById(id) !== null);
+            }
+            
+            pause() {
+                this.isRunning = false;
+                clearInterval(this.interval);
+                this.updateButtonState();
             }
             
             reset() {
@@ -1327,91 +1386,10 @@
                     this.updateStats();
                 }
             }
-            
-            updateDisplay() {
-                console.log('updateDisplay called, elapsedTime:', this.elapsedTime);
-                const totalSeconds = Math.floor(this.elapsedTime / 1000);
-                const hours = Math.floor(totalSeconds / 3600);
-                const minutes = Math.floor((totalSeconds % 3600) / 60);
-                const seconds = totalSeconds % 60;
-                
-                const display = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-                console.log('Display string:', display);
-                
-                const element = document.getElementById('sessionDisplay');
-                console.log('sessionDisplay element:', element);
-                
-                if (element) {
-                    element.textContent = display;
-                    console.log('Display updated to:', display);
-                } else {
-                    console.error('sessionDisplay element not found!');
-                }
-            }
-            
-            updateStats() {
-                const setsElement = document.getElementById('setsCompleted');
-                const restElement = document.getElementById('totalRestTime');
-                
-                if (setsElement) {
-                    setsElement.textContent = this.setsCompleted;
-                }
-                
-                if (restElement) {
-                    const totalRestSeconds = Math.floor(this.totalRestTime / 1000);
-                    const minutes = Math.floor(totalRestSeconds / 60);
-                    const seconds = totalRestSeconds % 60;
-                    restElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-                }
-            }
-            
-            updateButtonState() {
-                const button = document.getElementById('sessionButton');
-                const icon = document.getElementById('sessionIcon');
-                const text = document.getElementById('sessionButtonText');
-                
-                if (button && icon && text) {
-                    if (this.isRunning) {
-                        icon.setAttribute('data-feather', 'pause');
-                        text.textContent = 'Pause Session';
-                    } else {
-                        icon.setAttribute('data-feather', 'play');
-                        text.textContent = this.elapsedTime > 0 ? 'Resume Session' : 'Start Session';
-                    }
-                    feather.replace();
-                }
-            }
-            
-            showSessionNotification(message) {
-                // Create temporary notification
-                const notification = document.createElement('div');
-                notification.className = 'fixed top-4 right-4 glass-card p-3 rounded-lg z-50 transform translate-x-full transition-transform duration-500';
-                notification.innerHTML = `
-                    <div class="flex items-center gap-2">
-                        <i data-feather="activity" class="w-4 h-4 text-green-400"></i>
-                        <span class="text-sm">${message}</span>
-                    </div>
-                `;
-                
-                document.body.appendChild(notification);
-                feather.replace();
-                
-                // Animate in
-                setTimeout(() => {
-                    notification.style.transform = 'translateX(0)';
-                }, 100);
-                
-                // Animate out and remove
-                setTimeout(() => {
-                    notification.style.transform = 'translateX(100%)';
-                    setTimeout(() => {
-                        if (notification.parentNode) {
-                            notification.remove();
-                        }
-                    }, 500);
-                }, 3000);
-            }
         }
+        
+        // Initialize feather icons
+        feather.replace();
         
         // Enhanced Rest Timer Class
         class RestTimer {
@@ -1476,11 +1454,6 @@
                 this.isRunning = true;
                 this.updateButtonState();
                 
-                // Start rest tracking in session timer
-                if (window.sessionTimer) {
-                    sessionTimer.startRestTracking();
-                }
-                
                 this.interval = setInterval(() => {
                     this.timeLeft--;
                     this.updateDisplay();
@@ -1503,11 +1476,6 @@
                 clearInterval(this.interval);
                 this.updateButtonState();
                 document.getElementById('timerDisplay').classList.remove('timer-pulse');
-                
-                // End rest tracking in session timer
-                if (window.sessionTimer) {
-                    sessionTimer.endRestTracking();
-                }
             }
             
             reset() {
@@ -1583,7 +1551,6 @@
         
         // Initialize timers
         let restTimer;
-        let sessionTimer;
         
         // Timer control functions
         function setTimer(seconds) {
@@ -1622,21 +1589,24 @@
         // Session Timer control functions
         function toggleSessionTimer() {
             console.log('toggleSessionTimer called!');
-            console.log('sessionTimer exists:', !!sessionTimer);
             
-            // Check if button elements exist
-            const button = document.getElementById('sessionButton');
-            const display = document.getElementById('sessionDisplay');
-            console.log('Button element exists:', !!button);
-            console.log('Display element exists:', !!display);
-            
+            // Ensure sessionTimer exists and is properly initialized
             if (!sessionTimer) {
-                console.error('sessionTimer is undefined! Trying to initialize...');
-                // Try to initialize manually
+                console.log('sessionTimer not found, attempting to initialize...');
                 try {
                     sessionTimer = new SessionTimer();
                     window.sessionTimer = sessionTimer;
                     console.log('SessionTimer initialized on demand');
+                    
+                    // Wait a moment for initialization to complete
+                    setTimeout(() => {
+                        if (sessionTimer.ensureElementsExist()) {
+                            toggleSessionTimer();
+                        } else {
+                            alert('Session timer could not be initialized. Please refresh the page.');
+                        }
+                    }, 200);
+                    return;
                 } catch (error) {
                     console.error('Failed to initialize SessionTimer:', error);
                     alert('Session timer initialization failed. Please refresh the page.');
@@ -1644,14 +1614,23 @@
                 }
             }
             
-            if (sessionTimer) {
-                console.log('sessionTimer.isRunning:', sessionTimer.isRunning);
-                if (sessionTimer.isRunning) {
-                    console.log('Pausing session timer');
-                    sessionTimer.pause();
-                } else {
-                    console.log('Starting session timer');
-                    sessionTimer.start();
+            // Verify elements exist before proceeding
+            if (!sessionTimer.ensureElementsExist()) {
+                console.error('Required elements not found');
+                alert('Timer elements not ready. Please try again in a moment.');
+                return;
+            }
+            
+            console.log('sessionTimer.isRunning:', sessionTimer.isRunning);
+            
+            if (sessionTimer.isRunning) {
+                console.log('Pausing session timer');
+                sessionTimer.pause();
+            } else {
+                console.log('Starting session timer');
+                const success = sessionTimer.start();
+                if (!success) {
+                    console.error('Failed to start session timer');
                 }
             }
         }
@@ -1682,15 +1661,6 @@
                     case ' ': // Spacebar - toggle rest timer
                         e.preventDefault();
                         toggleTimer();
-                        break;
-                    case 's': // S - start/pause session timer
-                        e.preventDefault();
-                        toggleSessionTimer();
-                        break;
-                    case '+': // + - add set
-                    case '=':
-                        e.preventDefault();
-                        addSet();
                         break;
                     case 'r': // R - reset rest timer
                         e.preventDefault();
@@ -2152,8 +2122,6 @@
         
         // Open first day by default
         document.addEventListener('DOMContentLoaded', () => {
-            console.log('DOMContentLoaded fired');
-            
             const firstDay = document.querySelector('.day-body');
             if (firstDay) {
                 firstDay.classList.remove('hidden');
@@ -2166,79 +2134,6 @@
             // Initialize rest timer
             restTimer = new RestTimer();
             
-            // Wait for all elements to be ready before initializing session timer
-            setTimeout(() => {
-                console.log('Delayed initialization starting...');
-                
-                // Check if required elements exist
-                const requiredElements = {
-                    sessionDisplay: document.getElementById('sessionDisplay'),
-                    sessionButton: document.getElementById('sessionButton'),
-                    sessionIcon: document.getElementById('sessionIcon'),
-                    sessionButtonText: document.getElementById('sessionButtonText'),
-                    setsCompleted: document.getElementById('setsCompleted'),
-                    totalRestTime: document.getElementById('totalRestTime')
-                };
-                
-                console.log('Required elements check:', requiredElements);
-                
-                const allElementsExist = Object.values(requiredElements).every(el => el !== null);
-                console.log('All elements exist:', allElementsExist);
-                
-                if (allElementsExist) {
-                    // Initialize session timer
-                    console.log('About to create SessionTimer...');
-                    try {
-                        sessionTimer = new SessionTimer();
-                        console.log('SessionTimer created successfully:', sessionTimer);
-                        
-                        // Make session timer globally available
-                        window.sessionTimer = sessionTimer;
-                        console.log('SessionTimer assigned to window.sessionTimer');
-                    } catch (error) {
-                        console.error('Error creating SessionTimer:', error);
-                    }
-                } else {
-                    console.error('Not all required elements found, retrying in 1 second...');
-                    setTimeout(() => {
-                        // Try again
-                        sessionTimer = new SessionTimer();
-                        window.sessionTimer = sessionTimer;
-                    }, 1000);
-                }
-            }, 500); // Wait 500ms for AOS and other libraries to settle
-            
-            // Test function for debugging (can be called from browser console)
-            window.testSessionTimer = function() {
-                console.log('SessionTimer test:');
-                console.log('sessionTimer exists:', !!sessionTimer);
-                console.log('sessionTimer.isRunning:', sessionTimer ? sessionTimer.isRunning : 'N/A');
-                console.log('Elements exist:', {
-                    sessionButton: !!document.getElementById('sessionButton'),
-                    sessionIcon: !!document.getElementById('sessionIcon'),
-                    sessionButtonText: !!document.getElementById('sessionButtonText'),
-                    sessionDisplay: !!document.getElementById('sessionDisplay'),
-                    setsCompleted: !!document.getElementById('setsCompleted'),
-                    totalRestTime: !!document.getElementById('totalRestTime')
-                });
-                if (sessionTimer) {
-                    console.log('Trying to start timer...');
-                    sessionTimer.start();
-                }
-            };
-            
-            // Manual initialization function
-            window.initSessionTimer = function() {
-                console.log('Manual initialization of SessionTimer');
-                if (!sessionTimer) {
-                    sessionTimer = new SessionTimer();
-                    window.sessionTimer = sessionTimer;
-                    console.log('SessionTimer manually initialized');
-                } else {
-                    console.log('SessionTimer already exists');
-                }
-            };
-            
             // Initialize interaction manager
             new InteractionManager();
             
@@ -2249,7 +2144,20 @@
             if ('Notification' in window && Notification.permission === 'default') {
                 Notification.requestPermission();
             }
+        });
+        // Initialize session timer with better error handling
+        const initializeSessionTimer = () => {
+            console.log('Initializing session timer...');
             
+            // Check if required elements exist
+            const requiredIds = ['sessionDisplay', 'sessionButton', 'sessionIcon', 'sessionButtonText', 'setsCompleted', 'totalRestTime'];
+            const missingElements = requiredIds.filter(id => !document.getElementById(id));
+            
+            if (missingElements.length === 0) {
+                console.log('All required elements found, creating SessionTimer');
+                try {
+                    sessionTimer = new SessionTimer();
+                    window.sessionTimer = sessionTimer;
             // Register Service Worker for PWA
             if ('serviceWorker' in navigator) {
                 window.addEventListener('load', () => {
