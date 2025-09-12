@@ -1225,8 +1225,12 @@
             }
             
             init() {
-                this.updateDisplay();
-                this.updateStats();
+                // Defer initialization until DOM elements are ready
+                setTimeout(() => {
+                    this.updateDisplay();
+                    this.updateStats();
+                    this.updateButtonState();
+                }, 100);
             }
             
             start() {
@@ -1297,6 +1301,7 @@
                 
                 const display = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
                 const element = document.getElementById('sessionDisplay');
+                
                 if (element) {
                     element.textContent = display;
                 }
@@ -1323,14 +1328,16 @@
                 const icon = document.getElementById('sessionIcon');
                 const text = document.getElementById('sessionButtonText');
                 
-                if (this.isRunning) {
-                    icon.setAttribute('data-feather', 'pause');
-                    text.textContent = 'Pause Session';
-                } else {
-                    icon.setAttribute('data-feather', 'play');
-                    text.textContent = this.elapsedTime > 0 ? 'Resume Session' : 'Start Session';
+                if (button && icon && text) {
+                    if (this.isRunning) {
+                        icon.setAttribute('data-feather', 'pause');
+                        text.textContent = 'Pause Session';
+                    } else {
+                        icon.setAttribute('data-feather', 'play');
+                        text.textContent = this.elapsedTime > 0 ? 'Resume Session' : 'Start Session';
+                    }
+                    feather.replace();
                 }
-                feather.replace();
             }
             
             showSessionNotification(message) {
@@ -1354,9 +1361,11 @@
                 
                 // Animate out and remove
                 setTimeout(() => {
-                    notification.style.transform = 'translateX(full)';
+                    notification.style.transform = 'translateX(100%)';
                     setTimeout(() => {
-                        notification.remove();
+                        if (notification.parentNode) {
+                            notification.remove();
+                        }
                     }, 500);
                 }, 3000);
             }
@@ -1570,21 +1579,27 @@
         
         // Session Timer control functions
         function toggleSessionTimer() {
-            if (sessionTimer.isRunning) {
-                sessionTimer.pause();
-            } else {
-                sessionTimer.start();
+            if (sessionTimer) {
+                if (sessionTimer.isRunning) {
+                    sessionTimer.pause();
+                } else {
+                    sessionTimer.start();
+                }
             }
         }
         
         function resetSessionTimer() {
             if (confirm('Are you sure you want to reset your session? This will clear all progress.')) {
-                sessionTimer.reset();
+                if (sessionTimer) {
+                    sessionTimer.reset();
+                }
             }
         }
         
         function addSet() {
-            sessionTimer.addSet();
+            if (sessionTimer) {
+                sessionTimer.addSet();
+            }
         }
         
         // Keyboard shortcuts
@@ -1627,16 +1642,6 @@
                         break;
                 }
             });
-            
-            // Show keyboard shortcuts help
-            console.log(`
-🎯 Keyboard Shortcuts:
-• SPACE - Toggle rest timer
-• S - Start/pause session timer
-• + - Add completed set
-• R - Reset rest timer
-• 1/2/3 - Set rest timer (1m/2m/3m)
-            `);
         }
 
         // Progress tracking with local storage
@@ -2096,6 +2101,25 @@
             
             // Make session timer globally available
             window.sessionTimer = sessionTimer;
+            
+            // Test function for debugging (can be called from browser console)
+            window.testSessionTimer = function() {
+                console.log('SessionTimer test:');
+                console.log('sessionTimer exists:', !!sessionTimer);
+                console.log('sessionTimer.isRunning:', sessionTimer ? sessionTimer.isRunning : 'N/A');
+                console.log('Elements exist:', {
+                    sessionButton: !!document.getElementById('sessionButton'),
+                    sessionIcon: !!document.getElementById('sessionIcon'),
+                    sessionButtonText: !!document.getElementById('sessionButtonText'),
+                    sessionDisplay: !!document.getElementById('sessionDisplay'),
+                    setsCompleted: !!document.getElementById('setsCompleted'),
+                    totalRestTime: !!document.getElementById('totalRestTime')
+                });
+                if (sessionTimer) {
+                    console.log('Trying to start timer...');
+                    sessionTimer.start();
+                }
+            };
             
             // Initialize interaction manager
             new InteractionManager();
