@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strength & Power — Premium Program</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#5ee0ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Strength & Power">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <meta name="msapplication-TileColor" content="#07111b">
+    <meta name="msapplication-config" content="browserconfig.xml">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --primary: #5ee0ff;
+            --secondary: #6ad3a7;
+            --dark: #07111b;
+            --light: #eaf6ff;
+            --muted: #9fb3c8;
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.36);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+        }
+        
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.08) 0%,
+                rgba(255, 255, 255, 0.03) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            z-index: -1;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+        
+        .glass-card:hover::before {
+            opacity: 0.8;
+        }
+        
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(
+                circle at center,
+                rgba(255, 255, 255, 0.15) 0%,
+                transparent 70%
+            );
+            transform: rotate(30deg);
+            transition: transform 0.8s ease;
+            z-index: -1;
+        }
+        
+        .glass-card:hover::after {
+            transform: rotate(30deg) translate(10%, 10%);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 30px rgba(94, 224, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0.3) 0%,
+                rgba(255, 255, 255, 0) 60%
+            );
+            transform: rotate(30deg);
+            animation: shine 6s infinite linear;
+        }
+        
+        @keyframes shine {
+            0% { transform: rotate(30deg) translate(-30%, -30%); }
+            100% { transform: rotate(30deg) translate(30%, 30%); }
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: #00222a;
+            font-weight: 700;
+            border: none;
+            box-shadow: 0 4px 15px rgba(94, 224, 255, 0.3);
+            transition: all 0.3s ease;
+            will-change: transform;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+            z-index: -1;
+        }
+        
+        .btn-primary:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(94, 224, 255, 0.4);
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .exercise-dot {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+        }
+        
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .floating {
+            transition: transform 0.3s ease;
+        }
+        
+        @media (hover: hover) {
+            .floating:hover {
+                transform: translateY(-8px);
+            }
+        }
+        
+        
+        .parallax {
+            transform-style: preserve-3d;
+        }
+        
+        .timer-display {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-ring-active {
+            transition: stroke-dashoffset 1s linear;
+        }
+        
+        .timer-pulse {
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Enhanced micro-interactions */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+            z-index: 0;
+        }
+        
+        .btn-primary:active::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-primary > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Parallax background */
+        .parallax-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10;
+            will-change: transform;
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(94, 224, 255, 0.1), rgba(106, 211, 167, 0.1));
+            animation: float 20s infinite linear;
+        }
+        
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 20%;
+            animation-delay: -5s;
+        }
+        
+        .shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 80%;
+            left: 60%;
+            animation-delay: -10s;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 0.1; }
+            25% { opacity: 0.3; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.1; }
+            75% { opacity: 0.2; }
+            100% { transform: translateY(0px) rotate(360deg); opacity: 0.1; }
+        }
+        
+        /* Enhanced glass card hover effects */
+        .glass-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Smooth scrolling enhancements */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Card reveal animations */
+        .card-reveal {
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .card-reveal.revealed {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Enhanced day card interactions */
+        .day-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .day-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .day-card.active {
+            background: rgba(94, 224, 255, 0.1);
+            border-color: rgba(94, 224, 255, 0.3);
+        }
+        
+        /* Magnetic button effect */
+        .magnetic-btn {
+            transition: transform 0.2s ease;
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .glass-card {
+                transition: all 0.3s ease;
+            }
+            
+            .glass-card:active {
+                transform: scale(0.98);
+            }
+            
+            .btn-primary:active {
+                transform: scale(0.95);
+            }
+            
+            /* Touch feedback */
+            .day-card:active {
+                transform: scale(0.99);
+            }
+        }
+        
+        /* Swipe indicators */
+        .swipe-indicator {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .swipe-indicator.left {
+            left: 10px;
+        }
+        
+        .swipe-indicator.right {
+            right: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="fixed inset-0 bg-gradient-to-br from-[#07111b] to-[#0b1723] -z-10 overflow-hidden parallax-bg">
+        <div class="absolute inset-0 opacity-20" style="
+            background-image: radial-gradient(circle at 20% 30%, rgba(94, 224, 255, 0.15) 0%, transparent 40%),
+                              radial-gradient(circle at 80% 70%, rgba(106, 211, 167, 0.15) 0%, transparent 40%);
+        "></div>
+        
+        <!-- Floating shapes for parallax effect -->
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+    </div>
+    
+    <div class="container mx-auto px-4 py-12 max-w-7xl relative z-10">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row items-center gap-8 mb-16" data-aos="fade-down">
+            <div class="gradient-bg w-24 h-24 rounded-2xl flex items-center justify-center text-3xl font-black text-[#00222a] shadow-xl floating relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-white/0 opacity-30"></div>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12">
+                    <path d="M6 4h12l2 8-8 8-8-8 2-8z"></path>
+                    <path d="M6 12l4 4"></path>
+                    <path d="M14 12l4 4"></path>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-2">
+                    <span class="gradient-text">Strength & Power</span> <br>
+                    Premium 1-Week Program
+                </h1>
+                <p class="text-lg text-gray-400 max-w-2xl">
+                    Low-rep strength + explosive power, bodyweight + pool — designed to build strength & athleticism without unnecessary bulk.
+                </p>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Program Overview -->
+                <div class="glass-card p-8" data-aos="fade-right">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="gradient-bg w-12 h-12 rounded-xl flex items-center justify-center text-lg font-bold text-[#00222a]">
+                            S
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">Program Overview</h2>
+                            <p class="text-gray-400">4 focused training days • 1 swim conditioning day • 1 pool recovery • 1 rest/mobility day</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-300 mb-6">
+                        Training principle: teach your nervous system to produce force (strength) and produce it fast (power).
+                        Keep sets low and intense for main lifts (3–6 reps), use full rest (2–3 min). Use the pool <strong class="text-white">after</strong> hard sessions for recovery,
+                        and on separate days for interval conditioning.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="glass-card p-6">
+                            <h3 class="font-bold text-lg mb-3">Key Rules</h3>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-start">
+                                    <i data-feather="check" class="w-4 h-4 mr-2 mt-0.5 text-green-400 flex-shrink-0"></i>
+                                    <span>Strength: 3–6 reps, 4–6 sets, rest 2–3 min</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-feather="check" class="w-4 h-4 mr-2 mt-0.5 text-green-400 flex-shrink-0"></i>
+                                    <span>Power: 3–5 explosive reps, rest 2–3 min</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-feather="check" class="w-4 h-4 mr-2 mt-0.5 text-green-400 flex-shrink-0"></i>
+                                    <span>Accessory: 6–12 reps, 3 sets, rest 60–90s</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-feather="check" class="w-4 h-4 mr-2 mt-0.5 text-green-400 flex-shrink-0"></i>
+                                    <span>Deload wk every 4th week</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="glass-card p-6">
+                            <h3 class="font-bold text-lg mb-3">Pool Use</h3>
+                            <p class="text-gray-300">
+                                After training → recovery. Separate days → conditioning intervals. Avoid cold immersion before strength work.
+                            </p>
+                            <div class="mt-4 flex items-center gap-2">
+                                <i data-feather="droplet" class="w-5 h-5 text-blue-400"></i>
+                                <span class="text-sm text-gray-400">Optimal water temp: 24-28°C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Training Days -->
+                <div class="space-y-6">
+                    <!-- Day 1 -->
+                    <div class="glass-card overflow-hidden card-reveal day-card" data-aos="fade-up">
+                        <div class="flex justify-between items-center p-6 cursor-pointer" onclick="toggleDay(this)">
+                            <div>
+                                <h3 class="text-xl font-bold">Day 1 — Upper Strength</h3>
+                                <p class="text-gray-400">Pull + Push focus. Warm-up → Strength sets → Pool recovery</p>
+                            </div>
+                            <span class="tag px-3 py-1 rounded-full text-sm font-medium">High Intensity</span>
+                        </div>
+                        <div class="day-body px-6 pb-6 hidden">
+                            <ul class="space-y-4">
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Warm-up (6–8 min)</strong>
+                                        <p class="text-gray-400 text-sm">Jumping jacks 60s, arm circles 15f/15b, torso twists 20, scapular pull-ups 2×8, push-up taps 2×10/side</p>
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between">
+                                            <strong>Pull-ups</strong>
+                                            <button class="text-xs text-blue-400 hover:text-blue-300 ml-2" onclick="toggleTips(this)">
+                                                <i data-feather="help-circle" class="w-3 h-3"></i>
+                                            </button>
+                                        </div>
+                                        <p class="text-gray-300">5 sets × 3–6 reps. Rest 2–3 min. (Use assistance if needed; add weight if easy)</p>
+                                        <div class="tips-section hidden mt-2 p-3 glass-card rounded-lg text-sm">
+                                            <div class="space-y-2">
+                                                <div><strong class="text-blue-400">Beginner:</strong> Assisted pull-ups with band or machine</div>
+                                                <div><strong class="text-green-400">Intermediate:</strong> Standard bodyweight pull-ups</div>
+                                                <div><strong class="text-orange-400">Advanced:</strong> Weighted pull-ups or archer pull-ups</div>
+                                                <div class="mt-2 pt-2 border-t border-gray-700">
+                                                    <strong class="text-yellow-400">Form Tips:</strong> Full range of motion, control the descent, engage lats
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between">
+                                            <strong>Push-ups</strong>
+                                            <button class="text-xs text-blue-400 hover:text-blue-300 ml-2" onclick="toggleTips(this)">
+                                                <i data-feather="help-circle" class="w-3 h-3"></i>
+                                            </button>
+                                        </div>
+                                        <p class="text-gray-300">5 × 5–8 reps (weighted if possible). Rest 2 min.</p>
+                                        <div class="tips-section hidden mt-2 p-3 glass-card rounded-lg text-sm">
+                                            <div class="space-y-2">
+                                                <div><strong class="text-blue-400">Beginner:</strong> Knee push-ups or incline push-ups</div>
+                                                <div><strong class="text-green-400">Intermediate:</strong> Standard push-ups</div>
+                                                <div><strong class="text-orange-400">Advanced:</strong> Weighted push-ups or one-arm progression</div>
+                                                <div class="mt-2 pt-2 border-t border-gray-700">
+                                                    <strong class="text-yellow-400">Form Tips:</strong> Straight line from head to heels, control both up and down
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Pike push-ups</strong> — 4 × 5–8 reps. Rest 90–120s.
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Inverted rows</strong> — 3 × 6–10 reps. Rest 90s.
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Pool</strong> — 5–10 min easy swim or pool mobility for recovery.
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Cool-down (6–8 min)</strong>
+                                        <p class="text-gray-400 text-sm">Chest doorway 2×30s, lat stretch 2×30s, triceps 2×20–30s</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Day 2 -->
+                    <div class="glass-card overflow-hidden card-reveal day-card" data-aos="fade-up" data-aos-delay="50">
+                        <div class="flex justify-between items-center p-6 cursor-pointer" onclick="toggleDay(this)">
+                            <div>
+                                <h3 class="text-xl font-bold">Day 2 — Lower Strength + Power</h3>
+                                <p class="text-gray-400">Heavy bodyweight + explosive jumps</p>
+                            </div>
+                            <span class="tag px-3 py-1 rounded-full text-sm font-medium">Leg Day</span>
+                        </div>
+                        <div class="day-body px-6 pb-6 hidden">
+                            <ul class="space-y-4">
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Warm-up (6–8 min)</strong>
+                                        <p class="text-gray-400 text-sm">Light jog 60s, leg swings 10/leg, hip circles, bodyweight squats 2×10</p>
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between">
+                                            <strong>Squats</strong>
+                                            <button class="text-xs text-blue-400 hover:text-blue-300 ml-2" onclick="toggleTips(this)">
+                                                <i data-feather="help-circle" class="w-3 h-3"></i>
+                                            </button>
+                                        </div>
+                                        <p class="text-gray-300">5 × 5–8 reps (bodyweight or backpack). Rest 2–3 min.</p>
+                                        <div class="tips-section hidden mt-2 p-3 glass-card rounded-lg text-sm">
+                                            <div class="space-y-2">
+                                                <div><strong class="text-blue-400">Beginner:</strong> Chair-assisted squats or partial range</div>
+                                                <div><strong class="text-green-400">Intermediate:</strong> Bodyweight squats full range</div>
+                                                <div><strong class="text-orange-400">Advanced:</strong> Weighted squats or pistol squat progression</div>
+                                                <div class="mt-2 pt-2 border-t border-gray-700">
+                                                    <strong class="text-yellow-400">Form Tips:</strong> Knees track over toes, chest up, weight in heels
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between">
+                                            <strong>Jump squats</strong>
+                                            <button class="text-xs text-blue-400 hover:text-blue-300 ml-2" onclick="toggleTips(this)">
+                                                <i data-feather="help-circle" class="w-3 h-3"></i>
+                                            </button>
+                                        </div>
+                                        <p class="text-gray-300">4 × 5–6 explosive reps. Rest 2 min.</p>
+                                        <div class="tips-section hidden mt-2 p-3 glass-card rounded-lg text-sm">
+                                            <div class="space-y-2">
+                                                <div><strong class="text-blue-400">Beginner:</strong> Small jump or just rapid squats</div>
+                                                <div><strong class="text-green-400">Intermediate:</strong> Standard jump squats</div>
+                                                <div><strong class="text-orange-400">Advanced:</strong> Single leg jump squats or weighted</div>
+                                                <div class="mt-2 pt-2 border-t border-gray-700">
+                                                    <strong class="text-yellow-400">Form Tips:</strong> Land softly, quick ground contact, full extension
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Bulgarian split squats</strong> — 4 × 6–8/leg. Rest 90–120s.
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Glute bridges</strong> — 3 × 12–15. Rest 60–90s.
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Core</strong> — Plank 3×45–60s; Side plank 3×30s/side.
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Pool</strong> — 10–15 min steady swim for light cardio & recovery.
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Cool-down</strong>
+                                        <p class="text-gray-400 text-sm">Hamstring, quad, hip flexor stretches 2×30s each</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Day 3 -->
+                    <div class="glass-card overflow-hidden card-reveal day-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex justify-between items-center p-6 cursor-pointer" onclick="toggleDay(this)">
+                            <div>
+                                <h3 class="text-xl font-bold">Day 3 — Active Recovery (Pool)</h3>
+                                <p class="text-gray-400">Circulation, light movement, mobility</p>
+                            </div>
+                            <span class="tag px-3 py-1 rounded-full text-sm font-medium">Recovery</span>
+                        </div>
+                        <div class="day-body px-6 pb-6 hidden">
+                            <ul class="space-y-4">
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Pool</strong> — 20–30 min easy swim at conversational pace OR water jogging + gentle kicking.
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Mobility</strong>
+                                        <p class="text-gray-400 text-sm">Shoulder circles in chest-high water 3min; hip swings 3–5min</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Day 4 -->
+                    <div class="glass-card overflow-hidden card-reveal day-card" data-aos="fade-up" data-aos-delay="150">
+                        <div class="flex justify-between items-center p-6 cursor-pointer" onclick="toggleDay(this)">
+                            <div>
+                                <h3 class="text-xl font-bold">Day 4 — Upper Power & Speed</h3>
+                                <p class="text-gray-400">Explosive pulls & pushes</p>
+                            </div>
+                            <span class="tag px-3 py-1 rounded-full text-sm font-medium">Power</span>
+                        </div>
+                        <div class="day-body px-6 pb-6 hidden">
+                            <ul class="space-y-4">
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Warm-up</strong>
+                                        <p class="text-gray-400 text-sm">Jump rope or jog 60s, band pull-aparts 2×15, scapular pulls 2×8</p>
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Explosive pull-ups</strong> — 5 × 3–5 fast concentric reps. Rest 2–3 min.
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Clap push-ups / fast push-ups</strong> — 5 × 3–6 reps. Rest 2 min.
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Chin-ups</strong> — 4 × 5–8 reps. Rest 90–120s.
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Dips</strong> — 4 × 5–8 reps. 
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Pool</strong> — 5–10 min easy swim (or cold dip after if comfortable).
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Cool-down</strong>
+                                        <p class="text-gray-400 text-sm">Lat & chest stretches 2×30s; thoracic rotations 2×10/side</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Day 5 -->
+                    <div class="glass-card overflow-hidden card-reveal day-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex justify-between items-center p-6 cursor-pointer" onclick="toggleDay(this)">
+                            <div>
+                                <h3 class="text-xl font-bold">Day 5 — Lower Power & Conditioning</h3>
+                                <p class="text-gray-400">Broad jumps, single-leg speed, swim sprints</p>
+                            </div>
+                            <span class="tag px-3 py-1 rounded-full text-sm font-medium">Explosive</span>
+                        </div>
+                        <div class="day-body px-6 pb-6 hidden">
+                            <ul class="space-y-4">
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Warm-up</strong>
+                                        <p class="text-gray-400 text-sm">High knees or jog 60s, dynamic lunges & leg swings</p>
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Broad jumps</strong> — 5 × 3–5 max effort. Rest 2–3 min.
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Explosive step-ups</strong> — 4 × 6–8/leg.
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Calf raises</strong> — 4 × 15–20 (slow up, controlled down).
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Core</strong> — Hanging or lying leg raises 4 × 6–10.
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Pool (conditioning)</strong> — Swim sprints 8 × 25m fast, 30–60s rest; cooldown 5–8min easy.
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Cool-down</strong>
+                                        <p class="text-gray-400 text-sm">Calf & hamstring stretches 2×30s</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Day 6 -->
+                    <div class="glass-card overflow-hidden card-reveal day-card" data-aos="fade-up" data-aos-delay="250">
+                        <div class="flex justify-between items-center p-6 cursor-pointer" onclick="toggleDay(this)">
+                            <div>
+                                <h3 class="text-xl font-bold">Day 6 — Conditioning & Optional Circuit</h3>
+                                <p class="text-gray-400">Swim intervals + optional metabolic circuit</p>
+                            </div>
+                            <span class="tag px-3 py-1 rounded-full text-sm font-medium">Cardio</span>
+                        </div>
+                        <div class="day-body px-6 pb-6 hidden">
+                            <ul class="space-y-4">
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Pool intervals</strong> — 10 × 25–50m fast with 30–60s rest; adjust to level; finish with 5–10min easy swim.
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Optional circuit (3 rounds)</strong>
+                                        <p class="text-gray-400 text-sm">10 pull-ups (or rows) • 20 push-ups • 20 squats — rest 2min between rounds. Skip if tired.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Day 7 -->
+                    <div class="glass-card overflow-hidden card-reveal day-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex justify-between items-center p-6 cursor-pointer" onclick="toggleDay(this)">
+                            <div>
+                                <h3 class="text-xl font-bold">Day 7 — Rest & Mobility</h3>
+                                <p class="text-gray-400">Focus on recovery: mobility, light pool float, foam roll</p>
+                            </div>
+                            <span class="tag px-3 py-1 rounded-full text-sm font-medium">Rest</span>
+                        </div>
+                        <div class="day-body px-6 pb-6 hidden">
+                            <ul class="space-y-4">
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Mobility (15–20min)</strong>
+                                        <p class="text-gray-400 text-sm">Thoracic rotations 2×10/side; 90/90 hip switches 3×8/side; shoulder dislocates 2×10; optional light pool float</p>
+                                    </div>
+                                </li>
+                                <li class="flex gap-3">
+                                    <div class="exercise-dot w-2 h-2 rounded-full mt-2.5 flex-shrink-0"></div>
+                                    <div>
+                                        <strong>Note</strong>
+                                        <p class="text-gray-400 text-sm">Take this day seriously — recovery enables strength gains.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Actions -->
+                <div class="flex flex-wrap gap-4 mt-8">
+                    <button class="btn-primary px-6 py-3 rounded-xl text-sm" onclick="window.print()">
+                        <i data-feather="printer" class="w-4 h-4 mr-2"></i> Print / Save as PDF
+                    </button>
+                    <button id="installButton" class="btn-primary px-6 py-3 rounded-xl text-sm" onclick="installPWA()" style="display: none;">
+                        <i data-feather="download" class="w-4 h-4 mr-2"></i> Install App
+                    </button>
+                    <button class="glass-card px-6 py-3 rounded-xl text-sm flex items-center" onclick="expandAll()">
+                        <i data-feather="maximize-2" class="w-4 h-4 mr-2"></i> Expand All
+                    </button>
+                    <button class="glass-card px-6 py-3 rounded-xl text-sm flex items-center" onclick="collapseAll()">
+                        <i data-feather="minimize-2" class="w-4 h-4 mr-2"></i> Collapse All
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="space-y-6">
+                <!-- Progression Card -->
+                <div class="glass-card p-6" data-aos="fade-left">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h3 class="font-bold text-xl">Progression</h3>
+                            <p class="text-gray-400 text-sm">Try +1 rep each week or add one set. Deload week every 4th.</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-gray-400 text-sm">Cycle</p>
+                            <p class="font-bold text-2xl">4-week</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="glass-card p-4 rounded-lg">
+                            <p class="text-gray-400 text-sm">Strength rest</p>
+                            <p class="font-bold">2–3 min</p>
+                        </div>
+                        <div class="glass-card p-4 rounded-lg">
+                            <p class="text-gray-400 text-sm">Accessory rest</p>
+                            <p class="font-bold">60–90s</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <p class="text-gray-400 text-sm">Current week</p>
+                            <p class="text-sm font-medium">Week 1 of 4</p>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-2">
+                            <div class="progress-bar h-2 rounded-full" style="width: 25%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Checklist Card -->
+                <div class="glass-card p-6" data-aos="fade-left" data-aos-delay="50">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h3 class="font-bold text-xl">Weekly Checklist</h3>
+                            <p class="text-gray-400 text-sm">Tick off as you go</p>
+                        </div>
+                        <p class="text-gray-400 text-sm">Track</p>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" class="rounded bg-gray-800 border-gray-700 text-blue-500 focus:ring-blue-400">
+                            <span>Day 1 • Upper Strength</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" class="rounded bg-gray-800 border-gray-700 text-blue-500 focus:ring-blue-400">
+                            <span>Day 2 • Lower Strength</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" class="rounded bg-gray-800 border-gray-700 text-blue-500 focus:ring-blue-400">
+                            <span>Day 3 • Pool Recovery</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" class="rounded bg-gray-800 border-gray-700 text-blue-500 focus:ring-blue-400">
+                            <span>Day 4 • Upper Power</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" class="rounded bg-gray-800 border-gray-700 text-blue-500 focus:ring-blue-400">
+                            <span>Day 5 • Lower Power</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" class="rounded bg-gray-800 border-gray-700 text-blue-500 focus:ring-blue-400">
+                            <span>Day 6 • Conditioning</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" class="rounded bg-gray-800 border-gray-700 text-blue-500 focus:ring-blue-400">
+                            <span>Day 7 • Rest & Mobility</span>
+                        </label>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <p class="text-gray-400 text-sm">Completion</p>
+                            <p class="text-sm font-medium completion-percentage">0%</p>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-2">
+                            <div class="progress-bar h-2 rounded-full completion-progress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Weekly Stats -->
+                    <div class="mt-6 grid grid-cols-2 gap-3">
+                        <div class="glass-card p-3 rounded-lg text-center">
+                            <p class="text-gray-400 text-xs">Sessions</p>
+                            <p class="font-bold text-lg sessions-count">0/7</p>
+                        </div>
+                        <div class="glass-card p-3 rounded-lg text-center">
+                            <p class="text-gray-400 text-xs">Streak</p>
+                            <p class="font-bold text-lg streak-count">0</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Reset Progress Button -->
+                    <button class="mt-4 w-full glass-card px-4 py-2 rounded-lg text-sm flex items-center justify-center hover:bg-white/10 transition-colors" onclick="resetProgress()">
+                        <i data-feather="refresh-cw" class="w-4 h-4 mr-2"></i> Reset Week
+                    </button>
+                </div>
+                
+                <!-- Rest Timer Card -->
+                <div class="glass-card p-6" data-aos="fade-left" data-aos-delay="200">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h3 class="font-bold text-xl">Rest Timer</h3>
+                            <p class="text-gray-400 text-sm">Track your rest periods</p>
+                        </div>
+                        <i data-feather="clock" class="w-5 h-5 text-blue-400"></i>
+                    </div>
+                    
+                    <div class="text-center mb-6">
+                        <div class="timer-display text-4xl font-bold mb-4" id="timerDisplay">2:00</div>
+                        <div class="timer-progress-ring" style="margin: 0 auto; width: 120px; height: 120px;">
+                            <svg class="progress-ring" width="120" height="120">
+                                <circle
+                                    class="progress-ring-circle"
+                                    stroke="rgba(255,255,255,0.1)"
+                                    stroke-width="8"
+                                    fill="transparent"
+                                    r="52"
+                                    cx="60"
+                                    cy="60"/>
+                                <circle
+                                    class="progress-ring-circle progress-ring-active"
+                                    stroke="url(#timerGradient)"
+                                    stroke-width="8"
+                                    fill="transparent"
+                                    r="52"
+                                    cx="60"
+                                    cy="60"
+                                    style="stroke-dasharray: 326.726; stroke-dashoffset: 326.726; transition: stroke-dashoffset 1s linear;"/>
+                            </svg>
+                            <defs>
+                                <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#5ee0ff" />
+                                    <stop offset="100%" style="stop-color:#6ad3a7" />
+                                </linearGradient>
+                            </defs>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2 mb-4">
+                        <button class="flex-1 glass-card px-3 py-2 rounded-lg text-sm hover:bg-white/10 transition-colors" onclick="setTimer(60)">
+                            1m
+                        </button>
+                        <button class="flex-1 glass-card px-3 py-2 rounded-lg text-sm hover:bg-white/10 transition-colors" onclick="setTimer(90)">
+                            1.5m
+                        </button>
+                        <button class="flex-1 glass-card px-3 py-2 rounded-lg text-sm hover:bg-white/10 transition-colors" onclick="setTimer(120)">
+                            2m
+                        </button>
+                        <button class="flex-1 glass-card px-3 py-2 rounded-lg text-sm hover:bg-white/10 transition-colors" onclick="setTimer(180)">
+                            3m
+                        </button>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <button class="flex-1 btn-primary py-3 rounded-lg text-sm flex items-center justify-center" onclick="toggleTimer()" id="timerButton">
+                            <i data-feather="play" class="w-4 h-4 mr-2" id="timerIcon"></i>
+                            <span id="timerButtonText">Start</span>
+                        </button>
+                        <button class="glass-card px-4 py-3 rounded-lg text-sm flex items-center justify-center hover:bg-white/10 transition-colors" onclick="resetTimer()">
+                            <i data-feather="square" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Quick Tips Card -->
+                <div class="glass-card p-6" data-aos="fade-left" data-aos-delay="100">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h3 class="font-bold text-xl">Quick Tips</h3>
+                            <p class="text-gray-400 text-sm">Short reminders to keep you on track</p>
+                        </div>
+                        <i data-feather="alert-circle" class="w-5 h-5 text-yellow-400"></i>
+                    </div>
+                    
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i data-feather="check-circle" class="w-4 h-4 mt-0.5 text-green-400 flex-shrink-0"></i>
+                            <span class="text-gray-300">Warm up thoroughly every session.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-feather="check-circle" class="w-4 h-4 mt-0.5 text-green-400 flex-shrink-0"></i>
+                            <span class="text-gray-300">Pool after training — not before.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-feather="check-circle" class="w-4 h-4 mt-0.5 text-green-400 flex-shrink-0"></i>
+                            <span class="text-gray-300">Deload every 4th week.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-feather="check-circle" class="w-4 h-4 mt-0.5 text-green-400 flex-shrink-0"></i>
+                            <span class="text-gray-300">Stop if sharp pain or swelling occurs.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Download Card -->
+                <div class="glass-card p-6" data-aos="fade-left" data-aos-delay="150">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="gradient-bg w-10 h-10 rounded-lg flex items-center justify-center">
+                            <i data-feather="download" class="w-5 h-5 text-[#00222a]"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Mobile Version</h3>
+                            <p class="text-gray-400 text-sm">Optimized for your phone</p>
+                        </div>
+                    </div>
+                    <button class="btn-primary w-full py-3 rounded-lg text-sm flex items-center justify-center">
+                        <i data-feather="smartphone" class="w-4 h-4 mr-2"></i> Download PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="mt-16 glass-card p-6" data-aos="fade-up">
+            <h3 class="font-bold text-lg mb-4">Warm-up & Cool-down (quick)</h3>
+            <p class="text-gray-300">
+                Warm-up: 60s light cardio, joint prep (arm circles, hip circles), dynamic leg swings, and 2 sets of movement-specific warmup (assisted pull-ups or slow squats).<br/><br/>
+                Cool-down: hold each static stretch 20–40s — chest doorway, lat stretch, hamstrings, quads, hip flexors, child's pose.
+            </p>
+            <div class="mt-6 text-center text-gray-400 text-sm">
+                Want this tailored to your current numbers (e.g., current pull-up max)? I can adapt sets & progressions to you — tell me your current PRs.
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Initialize animations
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-quart',
+            once: true
+        });
+        
+        // Initialize feather icons
+        feather.replace();
+        
+        // Rest Timer Class
+        class RestTimer {
+            constructor() {
+                this.duration = 120; // Default 2 minutes
+                this.timeLeft = this.duration;
+                this.isRunning = false;
+                this.interval = null;
+                this.circumference = 2 * Math.PI * 52; // radius = 52
+                this.audio = this.createAudioContext();
+                this.init();
+            }
+            
+            createAudioContext() {
+                // Create beep sound using Web Audio API
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    return audioContext;
+                } catch (e) {
+                    return null;
+                }
+            }
+            
+            playBeep(frequency = 800, duration = 200) {
+                if (!this.audio) return;
+                
+                const oscillator = this.audio.createOscillator();
+                const gainNode = this.audio.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(this.audio.destination);
+                
+                oscillator.frequency.value = frequency;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, this.audio.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, this.audio.currentTime + duration / 1000);
+                
+                oscillator.start(this.audio.currentTime);
+                oscillator.stop(this.audio.currentTime + duration / 1000);
+            }
+            
+            init() {
+                this.updateDisplay();
+                this.updateProgressRing();
+            }
+            
+            setDuration(seconds) {
+                if (!this.isRunning) {
+                    this.duration = seconds;
+                    this.timeLeft = seconds;
+                    this.updateDisplay();
+                    this.updateProgressRing();
+                }
+            }
+            
+            start() {
+                if (this.audio && this.audio.state === 'suspended') {
+                    this.audio.resume();
+                }
+                
+                this.isRunning = true;
+                this.updateButtonState();
+                
+                this.interval = setInterval(() => {
+                    this.timeLeft--;
+                    this.updateDisplay();
+                    this.updateProgressRing();
+                    
+                    // Warning beeps in last 10 seconds
+                    if (this.timeLeft <= 10 && this.timeLeft > 0) {
+                        this.playBeep(600, 100);
+                        document.getElementById('timerDisplay').classList.add('timer-pulse');
+                    }
+                    
+                    if (this.timeLeft <= 0) {
+                        this.complete();
+                    }
+                }, 1000);
+            }
+            
+            pause() {
+                this.isRunning = false;
+                clearInterval(this.interval);
+                this.updateButtonState();
+                document.getElementById('timerDisplay').classList.remove('timer-pulse');
+            }
+            
+            reset() {
+                this.pause();
+                this.timeLeft = this.duration;
+                this.updateDisplay();
+                this.updateProgressRing();
+                document.getElementById('timerDisplay').classList.remove('timer-pulse');
+            }
+            
+            complete() {
+                this.pause();
+                
+                // Play completion sound
+                this.playBeep(1000, 500);
+                setTimeout(() => this.playBeep(1200, 500), 200);
+                
+                // Vibration feedback
+                if ('vibrate' in navigator) {
+                    navigator.vibrate([500, 200, 500, 200, 500]);
+                }
+                
+                // Visual feedback
+                const display = document.getElementById('timerDisplay');
+                display.textContent = 'DONE!';
+                display.style.color = '#6ad3a7';
+                
+                // Show notification if supported
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    new Notification('Rest Period Complete!', {
+                        body: 'Time for your next set!',
+                        icon: '/favicon.ico'
+                    });
+                }
+                
+                setTimeout(() => {
+                    this.reset();
+                    display.style.color = '';
+                }, 3000);
+            }
+            
+            updateDisplay() {
+                const minutes = Math.floor(this.timeLeft / 60);
+                const seconds = this.timeLeft % 60;
+                const display = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                document.getElementById('timerDisplay').textContent = display;
+            }
+            
+            updateProgressRing() {
+                const progress = (this.duration - this.timeLeft) / this.duration;
+                const offset = this.circumference - (progress * this.circumference);
+                const circle = document.querySelector('.progress-ring-active');
+                if (circle) {
+                    circle.style.strokeDashoffset = offset;
+                }
+            }
+            
+            updateButtonState() {
+                const button = document.getElementById('timerButton');
+                const icon = document.getElementById('timerIcon');
+                const text = document.getElementById('timerButtonText');
+                
+                if (this.isRunning) {
+                    icon.setAttribute('data-feather', 'pause');
+                    text.textContent = 'Pause';
+                } else {
+                    icon.setAttribute('data-feather', 'play');
+                    text.textContent = 'Start';
+                }
+                feather.replace();
+            }
+        }
+        
+        // Initialize timer
+        let restTimer;
+        
+        // Timer control functions
+        function setTimer(seconds) {
+            restTimer.setDuration(seconds);
+        }
+        
+        function toggleTimer() {
+            if (restTimer.isRunning) {
+                restTimer.pause();
+            } else {
+                restTimer.start();
+            }
+        }
+        
+        function resetTimer() {
+            restTimer.reset();
+        }
+
+        // Progress tracking with local storage
+        class ProgressTracker {
+            constructor() {
+                this.storageKey = 'gym-progress';
+                this.data = this.loadProgress();
+                this.init();
+            }
+            
+            loadProgress() {
+                try {
+                    const saved = localStorage.getItem(this.storageKey);
+                    return saved ? JSON.parse(saved) : {
+                        checkedDays: [],
+                        streak: 0,
+                        lastActivity: null,
+                        weekStarted: new Date().toISOString().split('T')[0]
+                    };
+                } catch (e) {
+                    return { checkedDays: [], streak: 0, lastActivity: null, weekStarted: new Date().toISOString().split('T')[0] };
+                }
+            }
+            
+            saveProgress() {
+                localStorage.setItem(this.storageKey, JSON.stringify(this.data));
+            }
+            
+            init() {
+                this.updateUI();
+                this.bindEvents();
+                this.restoreCheckboxes();
+            }
+            
+            bindEvents() {
+                const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                checkboxes.forEach((checkbox, index) => {
+                    checkbox.addEventListener('change', (e) => {
+                        this.handleCheckboxChange(index, e.target.checked);
+                    });
+                });
+            }
+            
+            handleCheckboxChange(dayIndex, isChecked) {
+                if (isChecked) {
+                    if (!this.data.checkedDays.includes(dayIndex)) {
+                        this.data.checkedDays.push(dayIndex);
+                        this.data.lastActivity = new Date().toISOString();
+                        this.updateStreak();
+                        this.celebrateCompletion(dayIndex);
+                    }
+                } else {
+                    this.data.checkedDays = this.data.checkedDays.filter(day => day !== dayIndex);
+                }
+                this.saveProgress();
+                this.updateUI();
+            }
+            
+            updateStreak() {
+                const today = new Date().toDateString();
+                const lastActivity = this.data.lastActivity ? new Date(this.data.lastActivity).toDateString() : null;
+                
+                if (lastActivity === today) {
+                    this.data.streak = Math.max(this.data.streak, this.data.checkedDays.length);
+                }
+            }
+            
+            celebrateCompletion(dayIndex) {
+                // Vibration feedback on mobile
+                if ('vibrate' in navigator) {
+                    navigator.vibrate([100, 50, 100]);
+                }
+                
+                // Visual celebration
+                const checkbox = document.querySelectorAll('input[type="checkbox"]')[dayIndex];
+                const label = checkbox.closest('label');
+                label.style.transform = 'scale(1.05)';
+                label.style.transition = 'transform 0.3s ease';
+                setTimeout(() => {
+                    label.style.transform = 'scale(1)';
+                }, 300);
+            }
+            
+            restoreCheckboxes() {
+                const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                this.data.checkedDays.forEach(dayIndex => {
+                    if (checkboxes[dayIndex]) {
+                        checkboxes[dayIndex].checked = true;
+                    }
+                });
+            }
+            
+            updateUI() {
+                const total = 7;
+                const completed = this.data.checkedDays.length;
+                const percentage = Math.round((completed / total) * 100);
+                
+                // Update progress bar
+                const progressBar = document.querySelector('.completion-progress');
+                const percentageText = document.querySelector('.completion-percentage');
+                const sessionsCount = document.querySelector('.sessions-count');
+                const streakCount = document.querySelector('.streak-count');
+                
+                if (progressBar) progressBar.style.width = `${percentage}%`;
+                if (percentageText) percentageText.textContent = `${percentage}%`;
+                if (sessionsCount) sessionsCount.textContent = `${completed}/${total}`;
+                if (streakCount) streakCount.textContent = this.data.streak;
+            }
+            
+            reset() {
+                this.data = {
+                    checkedDays: [],
+                    streak: 0,
+                    lastActivity: null,
+                    weekStarted: new Date().toISOString().split('T')[0]
+                };
+                this.saveProgress();
+                
+                // Uncheck all checkboxes
+                document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+                this.updateUI();
+            }
+        }
+        
+        // Initialize progress tracker
+        let progressTracker;
+        
+        // Reset progress function
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset your weekly progress?')) {
+                progressTracker.reset();
+            }
+        }
+
+        // Enhanced parallax and micro-interactions
+        class InteractionManager {
+            constructor() {
+                this.init();
+            }
+            
+            init() {
+                this.setupParallax();
+                this.setupMagneticButtons();
+                this.setupCardReveals();
+                this.setupSmoothScrolling();
+                this.setupMobileFeatures();
+            }
+            
+            setupMobileFeatures() {
+                if ('ontouchstart' in window) {
+                    this.setupSwipeGestures();
+                    this.setupTouchFeedback();
+                }
+            }
+            
+            setupSwipeGestures() {
+                const dayCards = document.querySelectorAll('.day-card');
+                
+                dayCards.forEach((card, index) => {
+                    let startX = 0;
+                    let startY = 0;
+                    let endX = 0;
+                    let endY = 0;
+                    
+                    card.addEventListener('touchstart', (e) => {
+                        startX = e.touches[0].clientX;
+                        startY = e.touches[0].clientY;
+                    }, { passive: true });
+                    
+                    card.addEventListener('touchmove', (e) => {
+                        endX = e.touches[0].clientX;
+                        endY = e.touches[0].clientY;
+                        
+                        const deltaX = endX - startX;
+                        const deltaY = endY - startY;
+                        
+                        // Show swipe indicators
+                        if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                            if (deltaX > 0 && index > 0) {
+                                this.showSwipeIndicator(card, 'left', 'Previous day');
+                            } else if (deltaX < 0 && index < dayCards.length - 1) {
+                                this.showSwipeIndicator(card, 'right', 'Next day');
+                            }
+                        }
+                    }, { passive: true });
+                    
+                    card.addEventListener('touchend', (e) => {
+                        const deltaX = endX - startX;
+                        const deltaY = endY - startY;
+                        const threshold = 100;
+                        
+                        // Remove indicators
+                        this.hideSwipeIndicators(card);
+                        
+                        if (Math.abs(deltaX) > threshold && Math.abs(deltaX) > Math.abs(deltaY)) {
+                            if (deltaX > 0 && index > 0) {
+                                // Swipe right - previous day
+                                this.navigateToDay(index - 1);
+                            } else if (deltaX < 0 && index < dayCards.length - 1) {
+                                // Swipe left - next day
+                                this.navigateToDay(index + 1);
+                            }
+                        }
+                    }, { passive: true });
+                });
+            }
+            
+            setupTouchFeedback() {
+                // Enhanced vibration feedback for different actions
+                const buttons = document.querySelectorAll('button, .glass-card, .day-card');
+                
+                buttons.forEach(element => {
+                    element.addEventListener('touchstart', () => {
+                        // Light haptic feedback for touch start
+                        if ('vibrate' in navigator) {
+                            navigator.vibrate(10);
+                        }
+                    }, { passive: true });
+                });
+                
+                // Special feedback for important actions
+                const importantButtons = document.querySelectorAll('.btn-primary');
+                importantButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        if ('vibrate' in navigator) {
+                            navigator.vibrate([50, 25, 50]);
+                        }
+                    });
+                });
+            }
+            
+            showSwipeIndicator(card, direction, text) {
+                this.hideSwipeIndicators(card);
+                
+                const indicator = document.createElement('div');
+                indicator.className = `swipe-indicator ${direction}`;
+                indicator.innerHTML = direction === 'left' ? '‹' : '›';
+                indicator.title = text;
+                
+                card.style.position = 'relative';
+                card.appendChild(indicator);
+                
+                // Animate in
+                setTimeout(() => {
+                    indicator.style.opacity = '1';
+                    indicator.style.transform = 'translateY(-50%) scale(1.2)';
+                }, 10);
+            }
+            
+            hideSwipeIndicators(card) {
+                const indicators = card.querySelectorAll('.swipe-indicator');
+                indicators.forEach(indicator => indicator.remove());
+            }
+            
+            navigateToDay(dayIndex) {
+                const dayCards = document.querySelectorAll('.day-card');
+                if (dayIndex >= 0 && dayIndex < dayCards.length) {
+                    const targetCard = dayCards[dayIndex];
+                    const header = targetCard.querySelector('.cursor-pointer');
+                    
+                    // Haptic feedback for navigation
+                    if ('vibrate' in navigator) {
+                        navigator.vibrate([100, 50, 100]);
+                    }
+                    
+                    // Trigger the day toggle
+                    if (header) {
+                        toggleDay(header);
+                        
+                        // Smooth scroll to the new day
+                        setTimeout(() => {
+                            targetCard.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }, 300);
+                    }
+                }
+            }
+            
+            setupParallax() {
+                let ticking = false;
+                
+                const updateParallax = () => {
+                    const scrollY = window.pageYOffset;
+                    const rate = scrollY * -0.5;
+                    
+                    const parallaxBg = document.querySelector('.parallax-bg');
+                    if (parallaxBg) {
+                        parallaxBg.style.transform = `translateY(${rate}px)`;
+                    }
+                    
+                    // Floating shapes parallax
+                    const shapes = document.querySelectorAll('.shape');
+                    shapes.forEach((shape, index) => {
+                        const rate = (scrollY * (0.2 + index * 0.1));
+                        shape.style.transform = `translateY(${rate}px) rotate(${rate * 0.5}deg)`;
+                    });
+                    
+                    ticking = false;
+                };
+                
+                const requestTick = () => {
+                    if (!ticking) {
+                        requestAnimationFrame(updateParallax);
+                        ticking = true;
+                    }
+                };
+                
+                window.addEventListener('scroll', requestTick);
+            }
+            
+            setupMagneticButtons() {
+                const buttons = document.querySelectorAll('.btn-primary, .magnetic-btn');
+                
+                buttons.forEach(button => {
+                    button.addEventListener('mousemove', (e) => {
+                        const rect = button.getBoundingClientRect();
+                        const x = e.clientX - rect.left - rect.width / 2;
+                        const y = e.clientY - rect.top - rect.height / 2;
+                        
+                        const distance = Math.sqrt(x * x + y * y);
+                        const maxDistance = Math.max(rect.width, rect.height);
+                        
+                        if (distance < maxDistance) {
+                            const force = (maxDistance - distance) / maxDistance;
+                            const translateX = (x / distance) * force * 10;
+                            const translateY = (y / distance) * force * 10;
+                            
+                            button.style.transform = `translate(${translateX}px, ${translateY}px)`;
+                        }
+                    });
+                    
+                    button.addEventListener('mouseleave', () => {
+                        button.style.transform = 'translate(0, 0)';
+                    });
+                });
+            }
+            
+            setupCardReveals() {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('revealed');
+                        }
+                    });
+                }, observerOptions);
+                
+                document.querySelectorAll('.card-reveal').forEach(card => {
+                    observer.observe(card);
+                });
+            }
+            
+            setupSmoothScrolling() {
+                // Enhanced smooth scrolling for internal links
+                document.querySelectorAll('a[href^="#"]').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const target = document.querySelector(link.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+                });
+            }
+        }
+
+        // Toggle day card
+        function toggleDay(el) {
+            const cardBody = el.nextElementSibling;
+            const card = el.closest('.day-card');
+            
+            if (cardBody) {
+                const isHidden = cardBody.classList.contains('hidden');
+                
+                // Close all other day cards
+                document.querySelectorAll('.day-card').forEach(c => {
+                    c.classList.remove('active');
+                    const body = c.querySelector('.day-body');
+                    if (body && body !== cardBody) {
+                        body.classList.add('hidden');
+                    }
+                });
+                
+                cardBody.classList.toggle('hidden');
+                
+                if (isHidden) {
+                    card.classList.add('active');
+                    setTimeout(() => {
+                        cardBody.scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'nearest',
+                            inline: 'nearest'
+                        });
+                    }, 100);
+                } else {
+                    card.classList.remove('active');
+                }
+            }
+        }
+        
+        // Toggle exercise tips
+        function toggleTips(button) {
+            const tipsSection = button.closest('div').nextElementSibling;
+            if (tipsSection && tipsSection.classList.contains('tips-section')) {
+                tipsSection.classList.toggle('hidden');
+                
+                // Update icon
+                const icon = button.querySelector('i');
+                if (tipsSection.classList.contains('hidden')) {
+                    icon.setAttribute('data-feather', 'help-circle');
+                } else {
+                    icon.setAttribute('data-feather', 'x-circle');
+                }
+                feather.replace();
+            }
+        }
+        
+        // Expand all days
+        function expandAll() {
+            document.querySelectorAll('.day-body').forEach(el => {
+                el.classList.remove('hidden');
+            });
+        }
+        
+        // Collapse all days
+        function collapseAll() {
+            document.querySelectorAll('.day-body').forEach(el => {
+                el.classList.add('hidden');
+            });
+        }
+        
+        // Open first day by default
+        document.addEventListener('DOMContentLoaded', () => {
+            const firstDay = document.querySelector('.day-body');
+            if (firstDay) {
+                firstDay.classList.remove('hidden');
+                firstDay.closest('.day-card').classList.add('active');
+            }
+            
+            // Initialize progress tracker
+            progressTracker = new ProgressTracker();
+            
+            // Initialize rest timer
+            restTimer = new RestTimer();
+            
+            // Initialize interaction manager
+            new InteractionManager();
+            
+            // Request notification permission
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+            
+            // Register Service Worker for PWA
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/gym/sw.js')
+                        .then((registration) => {
+                            console.log('SW registered: ', registration);
+                            
+                            // Check for updates
+                            registration.addEventListener('updatefound', () => {
+                                const newWorker = registration.installing;
+                                newWorker.addEventListener('statechange', () => {
+                                    if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                        // Show update available notification
+                                        showUpdateAvailable();
+                                    }
+                                });
+                            });
+                        })
+                        .catch((registrationError) => {
+                            console.log('SW registration failed: ', registrationError);
+                        });
+                });
+            }
+            
+            // PWA Install Prompt
+            let deferredPrompt;
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                showInstallButton();
+            });
+            
+            window.addEventListener('appinstalled', (evt) => {
+                console.log('PWA was installed');
+                hideInstallButton();
+            });
+        });
+        
+        // PWA Helper Functions
+        function showInstallButton() {
+            const installButton = document.getElementById('installButton');
+            if (installButton) {
+                installButton.style.display = 'block';
+            }
+        }
+        
+        function hideInstallButton() {
+            const installButton = document.getElementById('installButton');
+            if (installButton) {
+                installButton.style.display = 'none';
+            }
+        }
+        
+        function installPWA() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('User accepted the install prompt');
+                    }
+                    deferredPrompt = null;
+                    hideInstallButton();
+                });
+            }
+        }
+        
+        function showUpdateAvailable() {
+            // Create update notification
+            const updateBar = document.createElement('div');
+            updateBar.innerHTML = `
+                <div class="fixed top-0 left-0 right-0 bg-blue-600 text-white p-3 z-50 flex items-center justify-between">
+                    <span>New version available!</span>
+                    <div>
+                        <button onclick="updateApp()" class="bg-white text-blue-600 px-3 py-1 rounded mr-2">Update</button>
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="text-white">×</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(updateBar);
+        }
+        
+        function updateApp() {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistration().then((registration) => {
+                    if (registration && registration.waiting) {
+                        registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+                        window.location.reload();
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
