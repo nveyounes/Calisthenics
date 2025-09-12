@@ -207,6 +207,14 @@
             font-variant-numeric: tabular-nums;
         }
         
+        .session-display {
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-variant-numeric: tabular-nums;
+        }
+        
         .progress-ring {
             transform: rotate(-90deg);
         }
@@ -1052,6 +1060,19 @@
                         </div>
                     </div>
                     
+                    <!-- Custom Timer Input -->
+                    <div class="mb-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <input type="number" id="customMinutes" min="0" max="59" value="2" class="w-16 px-2 py-1 bg-gray-800 border border-gray-600 rounded text-center text-sm">
+                            <span class="text-gray-400 text-sm">min</span>
+                            <input type="number" id="customSeconds" min="0" max="59" value="0" class="w-16 px-2 py-1 bg-gray-800 border border-gray-600 rounded text-center text-sm">
+                            <span class="text-gray-400 text-sm">sec</span>
+                            <button class="glass-card px-3 py-1 rounded text-sm hover:bg-white/10 transition-colors" onclick="setCustomTimer()">
+                                Set
+                            </button>
+                        </div>
+                    </div>
+                    
                     <div class="flex gap-2 mb-4">
                         <button class="flex-1 glass-card px-3 py-2 rounded-lg text-sm hover:bg-white/10 transition-colors" onclick="setTimer(60)">
                             1m
@@ -1074,6 +1095,46 @@
                         </button>
                         <button class="glass-card px-4 py-3 rounded-lg text-sm flex items-center justify-center hover:bg-white/10 transition-colors" onclick="resetTimer()">
                             <i data-feather="square" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Session Timer Card -->
+                <div class="glass-card p-6" data-aos="fade-left" data-aos-delay="250">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h3 class="font-bold text-xl">Session Timer</h3>
+                            <p class="text-gray-400 text-sm">Track your total workout time</p>
+                        </div>
+                        <i data-feather="activity" class="w-5 h-5 text-green-400"></i>
+                    </div>
+                    
+                    <div class="text-center mb-6">
+                        <div class="session-display text-3xl font-bold mb-2" id="sessionDisplay">00:00:00</div>
+                        <div class="text-gray-400 text-xs">Hours : Minutes : Seconds</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div class="glass-card p-3 rounded-lg text-center">
+                            <p class="text-gray-400 text-xs">Sets Completed</p>
+                            <p class="font-bold text-lg" id="setsCompleted">0</p>
+                        </div>
+                        <div class="glass-card p-3 rounded-lg text-center">
+                            <p class="text-gray-400 text-xs">Rest Time</p>
+                            <p class="font-bold text-lg" id="totalRestTime">00:00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <button class="flex-1 btn-primary py-3 rounded-lg text-sm flex items-center justify-center" onclick="toggleSessionTimer()" id="sessionButton">
+                            <i data-feather="play" class="w-4 h-4 mr-2" id="sessionIcon"></i>
+                            <span id="sessionButtonText">Start Session</span>
+                        </button>
+                        <button class="glass-card px-4 py-3 rounded-lg text-sm flex items-center justify-center hover:bg-white/10 transition-colors" onclick="resetSessionTimer()">
+                            <i data-feather="refresh-cw" class="w-4 h-4"></i>
+                        </button>
+                        <button class="glass-card px-4 py-3 rounded-lg text-sm flex items-center justify-center hover:bg-white/10 transition-colors" onclick="addSet()">
+                            <i data-feather="plus" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
@@ -1150,7 +1211,158 @@
         // Initialize feather icons
         feather.replace();
         
-        // Rest Timer Class
+        // Session Timer Class
+        class SessionTimer {
+            constructor() {
+                this.startTime = null;
+                this.elapsedTime = 0;
+                this.isRunning = false;
+                this.interval = null;
+                this.setsCompleted = 0;
+                this.totalRestTime = 0;
+                this.restStartTime = null;
+                this.init();
+            }
+            
+            init() {
+                this.updateDisplay();
+                this.updateStats();
+            }
+            
+            start() {
+                if (!this.isRunning) {
+                    this.startTime = Date.now() - this.elapsedTime;
+                    this.isRunning = true;
+                    this.updateButtonState();
+                    
+                    this.interval = setInterval(() => {
+                        this.elapsedTime = Date.now() - this.startTime;
+                        this.updateDisplay();
+                    }, 1000);
+                    
+                    // Show notification
+                    this.showSessionNotification('Workout session started! 💪');
+                }
+            }
+            
+            pause() {
+                if (this.isRunning) {
+                    this.isRunning = false;
+                    clearInterval(this.interval);
+                    this.updateButtonState();
+                }
+            }
+            
+            reset() {
+                this.pause();
+                this.elapsedTime = 0;
+                this.startTime = null;
+                this.setsCompleted = 0;
+                this.totalRestTime = 0;
+                this.updateDisplay();
+                this.updateStats();
+                this.showSessionNotification('Session reset');
+            }
+            
+            addSet() {
+                this.setsCompleted++;
+                this.updateStats();
+                
+                // Haptic feedback
+                if ('vibrate' in navigator) {
+                    navigator.vibrate([100, 50, 100]);
+                }
+                
+                this.showSessionNotification(`Set ${this.setsCompleted} completed! 🎯`);
+            }
+            
+            startRestTracking() {
+                this.restStartTime = Date.now();
+            }
+            
+            endRestTracking() {
+                if (this.restStartTime) {
+                    const restDuration = Date.now() - this.restStartTime;
+                    this.totalRestTime += restDuration;
+                    this.restStartTime = null;
+                    this.updateStats();
+                }
+            }
+            
+            updateDisplay() {
+                const totalSeconds = Math.floor(this.elapsedTime / 1000);
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+                
+                const display = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                const element = document.getElementById('sessionDisplay');
+                if (element) {
+                    element.textContent = display;
+                }
+            }
+            
+            updateStats() {
+                const setsElement = document.getElementById('setsCompleted');
+                const restElement = document.getElementById('totalRestTime');
+                
+                if (setsElement) {
+                    setsElement.textContent = this.setsCompleted;
+                }
+                
+                if (restElement) {
+                    const totalRestSeconds = Math.floor(this.totalRestTime / 1000);
+                    const minutes = Math.floor(totalRestSeconds / 60);
+                    const seconds = totalRestSeconds % 60;
+                    restElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+            }
+            
+            updateButtonState() {
+                const button = document.getElementById('sessionButton');
+                const icon = document.getElementById('sessionIcon');
+                const text = document.getElementById('sessionButtonText');
+                
+                if (this.isRunning) {
+                    icon.setAttribute('data-feather', 'pause');
+                    text.textContent = 'Pause Session';
+                } else {
+                    icon.setAttribute('data-feather', 'play');
+                    text.textContent = this.elapsedTime > 0 ? 'Resume Session' : 'Start Session';
+                }
+                feather.replace();
+            }
+            
+            showSessionNotification(message) {
+                // Create temporary notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-4 right-4 glass-card p-3 rounded-lg z-50 transform translate-x-full transition-transform duration-500';
+                notification.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <i data-feather="activity" class="w-4 h-4 text-green-400"></i>
+                        <span class="text-sm">${message}</span>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                feather.replace();
+                
+                // Animate in
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 100);
+                
+                // Animate out and remove
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(full)';
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 500);
+                }, 3000);
+            }
+        }
+        
+        // Enhanced Rest Timer Class
         class RestTimer {
             constructor() {
                 this.duration = 120; // Default 2 minutes
@@ -1213,6 +1425,11 @@
                 this.isRunning = true;
                 this.updateButtonState();
                 
+                // Start rest tracking in session timer
+                if (window.sessionTimer) {
+                    sessionTimer.startRestTracking();
+                }
+                
                 this.interval = setInterval(() => {
                     this.timeLeft--;
                     this.updateDisplay();
@@ -1235,6 +1452,11 @@
                 clearInterval(this.interval);
                 this.updateButtonState();
                 document.getElementById('timerDisplay').classList.remove('timer-pulse');
+                
+                // End rest tracking in session timer
+                if (window.sessionTimer) {
+                    sessionTimer.endRestTracking();
+                }
             }
             
             reset() {
@@ -1308,12 +1530,30 @@
             }
         }
         
-        // Initialize timer
+        // Initialize timers
         let restTimer;
+        let sessionTimer;
         
         // Timer control functions
         function setTimer(seconds) {
             restTimer.setDuration(seconds);
+        }
+        
+        function setCustomTimer() {
+            const minutes = parseInt(document.getElementById('customMinutes').value) || 0;
+            const seconds = parseInt(document.getElementById('customSeconds').value) || 0;
+            const totalSeconds = (minutes * 60) + seconds;
+            
+            if (totalSeconds > 0) {
+                restTimer.setDuration(totalSeconds);
+                
+                // Visual feedback
+                const button = event.target;
+                button.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    button.style.transform = 'scale(1)';
+                }, 150);
+            }
         }
         
         function toggleTimer() {
@@ -1326,6 +1566,77 @@
         
         function resetTimer() {
             restTimer.reset();
+        }
+        
+        // Session Timer control functions
+        function toggleSessionTimer() {
+            if (sessionTimer.isRunning) {
+                sessionTimer.pause();
+            } else {
+                sessionTimer.start();
+            }
+        }
+        
+        function resetSessionTimer() {
+            if (confirm('Are you sure you want to reset your session? This will clear all progress.')) {
+                sessionTimer.reset();
+            }
+        }
+        
+        function addSet() {
+            sessionTimer.addSet();
+        }
+        
+        // Keyboard shortcuts
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', (e) => {
+                // Ignore if user is typing in an input field
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                    return;
+                }
+                
+                switch(e.key.toLowerCase()) {
+                    case ' ': // Spacebar - toggle rest timer
+                        e.preventDefault();
+                        toggleTimer();
+                        break;
+                    case 's': // S - start/pause session timer
+                        e.preventDefault();
+                        toggleSessionTimer();
+                        break;
+                    case '+': // + - add set
+                    case '=':
+                        e.preventDefault();
+                        addSet();
+                        break;
+                    case 'r': // R - reset rest timer
+                        e.preventDefault();
+                        resetTimer();
+                        break;
+                    case '1': // 1 - set 1 minute rest
+                        e.preventDefault();
+                        setTimer(60);
+                        break;
+                    case '2': // 2 - set 2 minute rest
+                        e.preventDefault();
+                        setTimer(120);
+                        break;
+                    case '3': // 3 - set 3 minute rest
+                        e.preventDefault();
+                        setTimer(180);
+                        break;
+                }
+            });
+            
+            // Show keyboard shortcuts help
+            console.log(`
+🎯 Keyboard Shortcuts:
+• SPACE - Toggle rest timer
+• S - Start/pause session timer
+• + - Add completed set
+• R - Reset rest timer
+• 1/2/3 - Set rest timer (1m/2m/3m)
+            `);
         }
 
         // Progress tracking with local storage
@@ -1780,8 +2091,17 @@
             // Initialize rest timer
             restTimer = new RestTimer();
             
+            // Initialize session timer
+            sessionTimer = new SessionTimer();
+            
+            // Make session timer globally available
+            window.sessionTimer = sessionTimer;
+            
             // Initialize interaction manager
             new InteractionManager();
+            
+            // Setup keyboard shortcuts
+            setupKeyboardShortcuts();
             
             // Request notification permission
             if ('Notification' in window && Notification.permission === 'default') {
