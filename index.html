@@ -1214,6 +1214,7 @@
         // Session Timer Class
         class SessionTimer {
             constructor() {
+                console.log('SessionTimer constructor called');
                 this.startTime = null;
                 this.elapsedTime = 0;
                 this.isRunning = false;
@@ -1221,31 +1222,65 @@
                 this.setsCompleted = 0;
                 this.totalRestTime = 0;
                 this.restStartTime = null;
+                console.log('SessionTimer properties initialized');
                 this.init();
+                console.log('SessionTimer init() called');
             }
             
             init() {
-                // Defer initialization until DOM elements are ready
-                setTimeout(() => {
+                console.log('SessionTimer init() called');
+                // Check if DOM elements are available
+                const elements = {
+                    display: document.getElementById('sessionDisplay'),
+                    button: document.getElementById('sessionButton'),
+                    icon: document.getElementById('sessionIcon'),
+                    text: document.getElementById('sessionButtonText'),
+                    sets: document.getElementById('setsCompleted'),
+                    rest: document.getElementById('totalRestTime')
+                };
+                
+                console.log('Elements in init:', elements);
+                
+                if (elements.display && elements.button && elements.icon && elements.text && elements.sets && elements.rest) {
+                    console.log('All elements found, updating display and stats');
                     this.updateDisplay();
                     this.updateStats();
                     this.updateButtonState();
-                }, 100);
+                } else {
+                    console.log('Some elements missing, retrying in 100ms');
+                    // Retry after a short delay
+                    setTimeout(() => {
+                        this.updateDisplay();
+                        this.updateStats();
+                        this.updateButtonState();
+                    }, 100);
+                }
             }
             
             start() {
+                console.log('SessionTimer.start() method called');
+                console.log('Current isRunning state:', this.isRunning);
+                
                 if (!this.isRunning) {
+                    console.log('Starting timer...');
                     this.startTime = Date.now() - this.elapsedTime;
                     this.isRunning = true;
+                    console.log('Timer started, startTime:', this.startTime);
+                    
                     this.updateButtonState();
                     
                     this.interval = setInterval(() => {
                         this.elapsedTime = Date.now() - this.startTime;
                         this.updateDisplay();
+                        console.log('Timer tick:', this.elapsedTime);
                     }, 1000);
+                    
+                    console.log('Interval set:', this.interval);
                     
                     // Show notification
                     this.showSessionNotification('Workout session started! 💪');
+                } else {
+                    console.log('Timer already running, not starting again');
                 }
             }
             
@@ -1294,16 +1329,23 @@
             }
             
             updateDisplay() {
+                console.log('updateDisplay called, elapsedTime:', this.elapsedTime);
                 const totalSeconds = Math.floor(this.elapsedTime / 1000);
                 const hours = Math.floor(totalSeconds / 3600);
                 const minutes = Math.floor((totalSeconds % 3600) / 60);
                 const seconds = totalSeconds % 60;
                 
                 const display = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                console.log('Display string:', display);
+                
                 const element = document.getElementById('sessionDisplay');
+                console.log('sessionDisplay element:', element);
                 
                 if (element) {
                     element.textContent = display;
+                    console.log('Display updated to:', display);
+                } else {
+                    console.error('sessionDisplay element not found!');
                 }
             }
             
@@ -1579,10 +1621,36 @@
         
         // Session Timer control functions
         function toggleSessionTimer() {
+            console.log('toggleSessionTimer called!');
+            console.log('sessionTimer exists:', !!sessionTimer);
+            
+            // Check if button elements exist
+            const button = document.getElementById('sessionButton');
+            const display = document.getElementById('sessionDisplay');
+            console.log('Button element exists:', !!button);
+            console.log('Display element exists:', !!display);
+            
+            if (!sessionTimer) {
+                console.error('sessionTimer is undefined! Trying to initialize...');
+                // Try to initialize manually
+                try {
+                    sessionTimer = new SessionTimer();
+                    window.sessionTimer = sessionTimer;
+                    console.log('SessionTimer initialized on demand');
+                } catch (error) {
+                    console.error('Failed to initialize SessionTimer:', error);
+                    alert('Session timer initialization failed. Please refresh the page.');
+                    return;
+                }
+            }
+            
             if (sessionTimer) {
+                console.log('sessionTimer.isRunning:', sessionTimer.isRunning);
                 if (sessionTimer.isRunning) {
+                    console.log('Pausing session timer');
                     sessionTimer.pause();
                 } else {
+                    console.log('Starting session timer');
                     sessionTimer.start();
                 }
             }
@@ -2084,6 +2152,8 @@
         
         // Open first day by default
         document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOMContentLoaded fired');
+            
             const firstDay = document.querySelector('.day-body');
             if (firstDay) {
                 firstDay.classList.remove('hidden');
@@ -2096,11 +2166,47 @@
             // Initialize rest timer
             restTimer = new RestTimer();
             
-            // Initialize session timer
-            sessionTimer = new SessionTimer();
-            
-            // Make session timer globally available
-            window.sessionTimer = sessionTimer;
+            // Wait for all elements to be ready before initializing session timer
+            setTimeout(() => {
+                console.log('Delayed initialization starting...');
+                
+                // Check if required elements exist
+                const requiredElements = {
+                    sessionDisplay: document.getElementById('sessionDisplay'),
+                    sessionButton: document.getElementById('sessionButton'),
+                    sessionIcon: document.getElementById('sessionIcon'),
+                    sessionButtonText: document.getElementById('sessionButtonText'),
+                    setsCompleted: document.getElementById('setsCompleted'),
+                    totalRestTime: document.getElementById('totalRestTime')
+                };
+                
+                console.log('Required elements check:', requiredElements);
+                
+                const allElementsExist = Object.values(requiredElements).every(el => el !== null);
+                console.log('All elements exist:', allElementsExist);
+                
+                if (allElementsExist) {
+                    // Initialize session timer
+                    console.log('About to create SessionTimer...');
+                    try {
+                        sessionTimer = new SessionTimer();
+                        console.log('SessionTimer created successfully:', sessionTimer);
+                        
+                        // Make session timer globally available
+                        window.sessionTimer = sessionTimer;
+                        console.log('SessionTimer assigned to window.sessionTimer');
+                    } catch (error) {
+                        console.error('Error creating SessionTimer:', error);
+                    }
+                } else {
+                    console.error('Not all required elements found, retrying in 1 second...');
+                    setTimeout(() => {
+                        // Try again
+                        sessionTimer = new SessionTimer();
+                        window.sessionTimer = sessionTimer;
+                    }, 1000);
+                }
+            }, 500); // Wait 500ms for AOS and other libraries to settle
             
             // Test function for debugging (can be called from browser console)
             window.testSessionTimer = function() {
@@ -2118,6 +2224,18 @@
                 if (sessionTimer) {
                     console.log('Trying to start timer...');
                     sessionTimer.start();
+                }
+            };
+            
+            // Manual initialization function
+            window.initSessionTimer = function() {
+                console.log('Manual initialization of SessionTimer');
+                if (!sessionTimer) {
+                    sessionTimer = new SessionTimer();
+                    window.sessionTimer = sessionTimer;
+                    console.log('SessionTimer manually initialized');
+                } else {
+                    console.log('SessionTimer already exists');
                 }
             };
             
