@@ -32,7 +32,7 @@ A stunning, interactive fitness web application featuring a comprehensive 7-day 
 
 ## 🚀 Live Demo
 
-Visit the live application: [https://yourusername.github.io/gym-program](https://yourusername.github.io/gym-program)
+Visit the live application: [https://github.com/nveyounes/Calisthenics](https://github.com/nveyounes/Calisthenics)
 
 ## 🛠️ Technologies Used
 
